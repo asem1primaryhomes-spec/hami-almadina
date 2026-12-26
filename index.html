@@ -877,7 +877,7 @@ function daily(){if(state!=='play')return;const d=new Date(),k=d.getFullYear()*1
   if(o.k===k)return;const y=new Date(d-864e5),yk=y.getFullYear()*10000+(y.getMonth()+1)*100+y.getDate();o.s=o.k===yk?Math.min(7,o.s+1):1;o.k=k;const rw=300+o.s*200;P.money+=rw;P.ammo[1]+=12;if(P.ammo[2]!==undefined)P.ammo[2]+=30;
   try{localStorage.setItem('cityThiefDaily',JSON.stringify(o))}catch(_){}toast('🎁 مكافأة اليوم '+o.s+'/7: +$'+rw+' وذخيرة — ارجع غداً لمكافأة أكبر',3.6);blip(880,.1,'triangle',.07);setTimeout(()=>blip(1320,.16,'triangle',.07),120);saveGame()}
 function storyTarget(){let b=null,bd=1e9;for(const q of peds)if(q.sg&&q.st!=='down'){const d=hyp(q.x-P.x,q.y-P.y)-(q.boss?300:0);if(d<bd){bd=d;b=q}}return b}
-const GVER=35,UPD='https://asem1primaryhomes-spec.github.io/hami-almadina/';
+const GVER=36,NEWSV=35,UPD='https://asem1primaryhomes-spec.github.io/hami-almadina/';
 const NEWS=['4 سيارات حصرية: باترول، جي كلاس، لامبورغيني، رولز رويس — افتحها من مكتب البيت','4 أزياء حصرية: البشت الذهبي، الثوب الأسود، زي المنتخب، البدلة البيضاء','بعد السقوط: كمّل من مكانك بدون خسارة','نفد البنزين؟ عبّئ الخزان فوراً','ضاعف مكافأة المهمة، وامسح نجوم الشرطة'];
 function getJ(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(_){return d}}
 function setJ(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
@@ -895,16 +895,16 @@ function dmHTML(){const o=dmGet();return '<div class="dm"><b>مهمات اليو
 const TUT=['أهلاً يا <b>'+'@'+'</b>! أنت حامي المدينة. اسحب إصبعك في <b>يسار الشاشة</b> للمشي.','زر <b>السيارة الصفراء</b> يُركبك أقرب سيارة. وفي السيارة: البنزين والفرامل يميناً، و◀ ▶ للتوجيه يساراً.','زر <b>الإطلاق الأحمر</b> يضرب الأعداء، وزر السلاح يبدّل بينها.','<b>السهم</b> أعلى اليسار يدلّك على الهدف. اضغطه لتغيير الدليل: مهمة، بيت، سيارة، هليكوبتر.','القائمة <b>☰</b> فيها الخريطة والإعدادات وأوامر المرافقين. <b>البيت</b> يحفظ اللعبة ويعيد صحتك، وفيه مكتب للمتجر والكراج.','ابدأ بالقصة: اتبع <b>السهم الأحمر</b> لهزيمة العصابة. وكل يوم لك مهمات يومية جديدة. بالتوفيق!'];
 function tutShow(){const e=$('tut');if(tutI<0||tutI>=TUT.length){e.classList.add('hidden');return}e.innerHTML='<div>'+TUT[tutI].replace('@',escH(pname))+'</div><button id="tutn">'+(tutI<TUT.length-1?'التالي ('+(tutI+1)+'/'+TUT.length+')':'ابدأ')+'</button>'+(tutI<TUT.length-1?'<button class="alt" id="tuts">تخطي</button>':'');e.classList.remove('hidden');
   $('tutn').onclick=()=>{tutI++;blip(660,.05,'triangle',.04);if(tutI>=TUT.length){tutI=-1;setJ('cityThiefTut',1)}tutShow()};const sk=$('tuts');if(sk)sk.onclick=()=>{tutI=-1;setJ('cityThiefTut',1);tutShow()}}
-function firstRun(had){if(state!=='play')return;let sv=0;try{sv=+localStorage.getItem('cityThiefSeenV')||0;localStorage.setItem('cityThiefSeenV',GVER)}catch(_){}
+function firstRun(had){if(state!=='play')return;let sv=0;try{sv=+localStorage.getItem('cityThiefSeenV')||0;localStorage.setItem('cityThiefSeenV',NEWSV)}catch(_){}
   if(!had&&!getJ('cityThiefTut',0)){tutI=0;tutShow();return}
-  if(had&&sv<GVER){state='pause';joy.id=null;$('newsv').textContent='النسخة '+GVER+' وصلت تلقائياً 🎉';$('newsl').innerHTML=NEWS.map(x=>'<li>'+x+'</li>').join('');$('news').classList.remove('hidden')}}
+  if(had&&sv<NEWSV){state='pause';joy.id=null;$('newsv').textContent='النسخة '+GVER+' وصلت 🎉';$('newsl').innerHTML=NEWS.map(x=>'<li>'+x+'</li>').join('');$('news').classList.remove('hidden')}}
 $('newsx').onclick=()=>{$('news').classList.add('hidden');state='play';last=performance.now()};
 const VIPC=[11,12,13,14],VIPO=[5,6,7,8],VIPN={5:'البشت الذهبي',6:'الثوب الأسود والشماغ الأحمر',7:'زي المنتخب الأخضر',8:'البدلة البيضاء الفاخرة'};
 function vipGet(){return getJ('cityThiefVIP',{a:{},o:[]})}
 function vipOwn(k){return vipGet().o.includes(k)}
 function vipNeed(k){return k[0]==='c'?3:2}
 let adCB=null,adT=0,adPrev='play',lastFine=0,adDbl=null,adStarCD=0,adFuelOn=false;
-function watchAd(lbl,cb){if(window.HamiAds&&HamiAds.show){adCB=cb;try{HamiAds.show(lbl)}catch(_){adCB=null}return}
+function watchAd(lbl,cb){if(window.HamiAds&&HamiAds.show){adPrev=state;state='ad';adCB=cb;joy.id=null;for(const k in btn)btn[k]=false;if(engG)engG.gain.value=0;try{HamiAds.show(lbl)}catch(_){adDone(false)}return}
   adPrev=state;state='ad';adCB=cb;adT=5;joy.id=null;for(const k in btn)btn[k]=false;if(engG)engG.gain.value=0;$('adl').textContent=lbl;$('adc').textContent=adT;$('adv').classList.remove('hidden');
   const iv=setInterval(()=>{adT--;$('adc').textContent=Math.max(0,adT);if(adT<=0){clearInterval(iv);adDone(true)}},1000)}
 function adDone(ok){$('adv').classList.add('hidden');if(state==='ad'){state=adPrev;last=performance.now();if(!ok&&adPrev==='over')$('over').classList.remove('hidden')}const f=adCB;adCB=null;if(ok&&f){f();blip(880,.1,'triangle',.07);setTimeout(()=>blip(1320,.16,'triangle',.07),120)}}
