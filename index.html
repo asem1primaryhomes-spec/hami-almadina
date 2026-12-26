@@ -94,6 +94,7 @@ h2{font:400 clamp(40px,9vw,68px)/1 'Lalezar',sans-serif;margin:0 0 8px;text-shad
 .maps{display:flex;gap:8px;justify-content:center;margin:0 0 10px;flex-wrap:wrap}
 .maps button{font:700 14px 'Cairo',sans-serif;border:2px solid rgba(255,255,255,.3);background:rgba(23,22,27,.8);color:#fff;border-radius:12px;padding:6px 14px;cursor:pointer;min-height:40px}
 .maps button.sel{border-color:var(--y);background:var(--y);color:var(--ink)}
+#adbtns{position:absolute;top:104px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-direction:column;align-items:center;pointer-events:none}#adbtns button{pointer-events:auto;border:0;border-radius:11px;padding:6px 14px;font:700 14px Cairo,sans-serif;background:linear-gradient(180deg,#ffe066,#ffc21a);color:#17161b;box-shadow:0 3px 0 #a87a00;animation:adp 1.2s ease-in-out infinite}@keyframes adp{50%{transform:scale(1.05)}}.vipg button{border-color:#d4af37!important}
 #pdm,#sdm{margin:6px auto 10px;max-width:520px}.dm{background:rgba(255,255,255,.07);border:1px solid rgba(255,210,63,.3);border-radius:12px;padding:8px 12px;text-align:right;font:600 14px/1.7 Cairo,sans-serif}.dm b{display:block;color:var(--y);font:400 20px Lalezar,sans-serif}.dm .ok{opacity:.6}.dm small{opacity:.8;font-size:12px}
 #news .card,#tut{max-width:520px}#news ul{text-align:right;font:600 15px/1.9 Cairo,sans-serif;margin:8px 0 12px;padding-right:20px}#ver{font:600 12px Cairo,sans-serif;opacity:.6;margin-top:4px}
 #tut{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);background:rgba(23,22,27,.92);border:2px solid var(--y);border-radius:14px;padding:10px 14px;z-index:30;font:600 14px/1.7 Cairo,sans-serif;color:#fff;width:min(80vw,520px);text-align:center;pointer-events:auto}#tut b{color:var(--y)}#tut button{margin:6px 4px 0;padding:5px 16px;border-radius:9px;border:0;font:700 14px Cairo,sans-serif;background:var(--y);color:#17161b}#tut button.alt{background:#444;color:#fff}
@@ -139,6 +140,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}canvas{-webkit-tou
   </div>
   <div id="mission"></div>
   <div id="story" class="hidden"></div>
+  <div id="adbtns"><button id="adfuel" class="hidden">📺 نفد البنزين — عبّئ الخزان فوراً</button><button id="addbl" class="hidden"></button><button id="adstar" class="hidden">📺 امسح نجوم الشرطة</button></div>
   <div id="tl">
     <canvas id="mm" width="96" height="96" aria-label="خريطة مصغرة"></canvas>
     <div id="tlb" class="fold">
@@ -188,7 +190,8 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}canvas{-webkit-tou
   <div class="card">
     <h2 id="ot">قُبض عليك!</h2>
     <p class="sub" id="om"></p>
-    <button class="big" id="cont">استمر</button>
+    <button class="big" id="adrev">📺 كمّل من مكانك بدون خسارة</button>
+    <button class="big alt" id="cont">استمر</button>
   </div>
 </div>
 
@@ -207,7 +210,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}canvas{-webkit-tou
       <label for="pname">اسم الشخصية</label><input id="pname" maxlength="14" autocomplete="off" placeholder="أواب">
       <label>صورة القائد</label><div class="seg" id="phrow"><img id="phprev" alt=""><button type="button" id="phpick">اختر صورة</button><button type="button" id="phdel">بدون صورة</button><input type="file" id="phfile" accept="image/*" hidden></div>
       <label>صور المحلات</label><div class="seg" id="shrow"><select id="shsel"></select><img id="shprev" alt=""><button type="button" id="shpick">صورة</button><button type="button" id="shdel">الأصلية</button><input type="file" id="shfile" accept="image/*" hidden></div>
-      <label>ملابس القائد</label><div class="seg" id="so"><button data-v="0">عادي</button><button data-v="1">ثوب</button><button data-v="2">عسكري</button><button data-v="3">رياضي</button><button data-v="4">بدلة</button></div>
+      <label>ملابس القائد</label><div class="seg" id="so"><button data-v="0">عادي</button><button data-v="1">ثوب</button><button data-v="2">عسكري</button><button data-v="3">رياضي</button><button data-v="4">بدلة</button><button data-v="5">بشت ✨</button><button data-v="6">ثوب أسود ✨</button><button data-v="7">المنتخب ✨</button><button data-v="8">بدلة بيضاء ✨</button></div>
       <label>الطقس</label><div class="seg" id="sw"><button data-v="1">متغير</button><button data-v="0">صحو دائماً</button></div>
       <label>اهتزاز الجوال</label><div class="seg" id="sv"><button data-v="1">يعمل</button><button data-v="0">مطفأ</button></div>
       <label>التحديثات</label><div class="seg" id="uprow"><span id="upv" style="font:600 13px Cairo,sans-serif;padding:0 6px"></span><button type="button" id="upchk">تحقق من التحديث</button></div>
@@ -226,6 +229,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}canvas{-webkit-tou
     <p class="sub" id="shopm"></p>
     <div class="shopg" id="shopg"></div>
     <div id="sdm"></div>
+    <div id="vipl"></div>
     <h3 style="color:var(--y);margin:10px 0 6px">كراج البيت</h3>
     <div class="shopg" id="garl"></div>
     <h3 style="color:var(--y);margin:10px 0 6px">الإنجازات</h3>
@@ -253,6 +257,14 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}canvas{-webkit-tou
   </div>
 </div>
 <div id="tut" class="hidden"></div>
+<div class="ov hidden" id="adv" style="background:rgba(10,10,14,.96)">
+  <div class="card">
+    <p class="sub" style="opacity:.7">📺 إعلان — مقابل: <b id="adl"></b></p>
+    <div id="adc" style="font:400 80px Lalezar,sans-serif;color:var(--y)">5</div>
+    <p class="sub" style="font-size:13px;opacity:.6">هنا يظهر الإعلان الحقيقي بعد ربط اللعبة بـ AdMob</p>
+    <button class="big alt" id="adx" style="font-size:15px;padding:6px 18px">إلغاء</button>
+  </div>
+</div>
 
 <div class="ov hidden" id="pause">
   <div class="card">
@@ -362,6 +374,7 @@ const SPEC={
  suv:{r:.27,tw:.24,wf:1.0,wr:-.95,gc:.2,fh:.74,belt:.82,rh:.82,cab:{rx:-1.5,fx:.55,rtx:-1.46,ftx:.22,top:1.24},bp:-.4,cp:.22},
  pickup:{r:.26,tw:.23,wf:1.1,wr:-1.05,gc:.2,fh:.72,belt:.8,rh:.78,cab:{rx:-.32,fx:.62,rtx:-.3,ftx:.35,top:1.2},cp:.12},
  hyper:{r:.24,tw:.27,wf:.92,wr:-.9,gc:.07,fh:.28,belt:.46,rh:.5,cab:{rx:-.75,fx:.4,rtx:-.45,ftx:-.02,top:.7},cp:.2},
+ gwagon:{r:.27,tw:.24,wf:1.02,wr:-1.0,gc:.22,fh:.82,belt:.88,rh:.86,cab:{rx:-1.52,fx:.4,rtx:-1.5,ftx:.3,top:1.38},bp:-.42,cp:.06},
  shas:{r:.26,tw:.22,wf:1.12,wr:-1.0,gc:.22,fh:.8,belt:.84,rh:.82,cab:{rx:-.25,fx:.5,rtx:-.25,ftx:.38,top:1.28},cp:.1},
  tank:{r:.3,tw:.3,wf:1.4,wr:-1.4,gc:.2,fh:.9,belt:1,rh:1,cab:{rx:-1,fx:1,rtx:-1,ftx:1,top:1.55},cp:.1},
  truck:{r:.3,tw:.26,wf:1.38,wr:-1.15,gc:.26,fh:.95,belt:1.05,rh:1.05,cab:{rx:.92,fx:1.42,rtx:.92,ftx:1.3,top:1.62},cp:.08}
@@ -377,7 +390,11 @@ const TYPES=[
  {n:'شاص',k:'shas',Lu:3.3,Wu:1.24,acc:270,max:350,grip:6.3,turn:2.1,val:2800,cols:['#f2f2f2','#2b3a4a','#c9b99a','#6b4f3a','#8a1f1f']},
  {n:'شرطة',k:'suv',Lu:3.2,Wu:1.32,acc:440,max:480,grip:8,turn:2.4,val:0,cols:['#f4f4f4'],pol:1},
  {n:'دبابة الشرطة',k:'tank',Lu:4.4,Wu:2.0,acc:280,max:340,grip:11,turn:1.6,val:0,cols:['#4f5a3a'],pol:1,tank:1},
- {n:'دبابة العدو',k:'tank',Lu:4.4,Wu:2.0,acc:240,max:300,grip:11,turn:1.6,val:0,cols:['#8a7650'],tank:1,enemy:1}
+ {n:'دبابة العدو',k:'tank',Lu:4.4,Wu:2.0,acc:240,max:300,grip:11,turn:1.6,val:0,cols:['#8a7650'],tank:1,enemy:1},
+ {n:'باترول',k:'suv',Lu:3.3,Wu:1.36,acc:470,max:540,grip:7.5,turn:2.3,val:9000,cols:['#f7f7f4','#121214','#b08d57'],vip:1},
+ {n:'جي كلاس',k:'gwagon',Lu:3.0,Wu:1.34,acc:480,max:520,grip:7.5,turn:2.3,val:11000,cols:['#16171a','#f2f2f2','#3d4a3a'],vip:1},
+ {n:'لامبورغيني',k:'hyper',Lu:3.05,Wu:1.38,acc:760,max:740,grip:10,turn:2.8,val:15000,cols:['#9be22d','#ff7a00','#ffcc00','#7a2fd0'],vip:1},
+ {n:'رولز رويس',k:'sedan',Lu:3.45,Wu:1.36,acc:400,max:480,grip:8,turn:2.2,val:14000,cols:['#111214','#f4f4f4','#5b2d8c'],vip:1}
 ];
 TYPES.forEach(t=>{t.L=t.Lu*16;t.W=t.Wu*16;t.sp=SPEC[t.k];t.H=t.k==='truck'?1.97:t.sp.cab.top});
 const POL=8,TANK=9,ENEMY=10;let tankCD=0,jet=null,jetCD=0,ejets=[],eships=[],raidOn=false,raidCD=0,raidN=0;const shells=[];
@@ -392,7 +409,7 @@ let state='title',tt=0,mission=null,lastMission=-1,inLot=null,toastT=0,bfsT=0,po
 try{best=+localStorage.getItem('cityThiefBest')||0}catch(e){}
 let myTank=null,tkCD=0,esc=null,esc2=null,escOn=true,myCar=null,navMode=0,heli=null,heliCD=0,job=null,camMode=0,pname='أواب',hiQ=true,homeSign=null,perfS=0,perfA=0,perfN=0,saveT=8,achT=1,ACHD=[],GAR=[],lastHp=100,lastCHp=100,vibOn=1,tutI=-1,STY={c:0,b:null},styT=0,styWait=0,styKeep=false,TLS=[],TLG=[],lastLS=-1,GORD=0,outfit=0,wxOn=1;const ST={del:0,job:0,gang:0,tank:0,swim:0,jet:0,boss:0,story:0};const tracers=[];
 let shakeLv=0;try{shakeLv=+(localStorage.getItem('cityThiefShake')||0)}catch(e){}
-try{outfit=+localStorage.getItem('cityThiefOutfit')||0;const v0=localStorage.getItem('cityThiefVib');if(v0!==null)vibOn=+v0;const w0=localStorage.getItem('cityThiefWx');if(w0!==null)wxOn=+w0;pname=localStorage.getItem('cityThiefName')||pname;camMode=+localStorage.getItem('cityThiefCam')||0;const q=localStorage.getItem('cityThiefQ');if(q!==null)hiQ=q==='1'}catch(e){}
+try{outfit=+localStorage.getItem('cityThiefOutfit')||0;if(outfit>=5&&!(JSON.parse(localStorage.getItem('cityThiefVIP')||'{"o":[]}').o||[]).includes('o'+outfit))outfit=0;const v0=localStorage.getItem('cityThiefVib');if(v0!==null)vibOn=+v0;const w0=localStorage.getItem('cityThiefWx');if(w0!==null)wxOn=+w0;pname=localStorage.getItem('cityThiefName')||pname;camMode=+localStorage.getItem('cityThiefCam')||0;const q=localStorage.getItem('cityThiefQ');if(q!==null)hiQ=q==='1'}catch(e){}
 const dist=new Int16Array(MW*MH),Q=new Int32Array(MW*MH);
 
 /* ---------- audio ---------- */
@@ -860,8 +877,8 @@ function daily(){if(state!=='play')return;const d=new Date(),k=d.getFullYear()*1
   if(o.k===k)return;const y=new Date(d-864e5),yk=y.getFullYear()*10000+(y.getMonth()+1)*100+y.getDate();o.s=o.k===yk?Math.min(7,o.s+1):1;o.k=k;const rw=300+o.s*200;P.money+=rw;P.ammo[1]+=12;if(P.ammo[2]!==undefined)P.ammo[2]+=30;
   try{localStorage.setItem('cityThiefDaily',JSON.stringify(o))}catch(_){}toast('🎁 مكافأة اليوم '+o.s+'/7: +$'+rw+' وذخيرة — ارجع غداً لمكافأة أكبر',3.6);blip(880,.1,'triangle',.07);setTimeout(()=>blip(1320,.16,'triangle',.07),120);saveGame()}
 function storyTarget(){let b=null,bd=1e9;for(const q of peds)if(q.sg&&q.st!=='down'){const d=hyp(q.x-P.x,q.y-P.y)-(q.boss?300:0);if(d<bd){bd=d;b=q}}return b}
-const GVER=34,UPD='https://asem1primaryhomes-spec.github.io/hami-almadina/';
-const NEWS=['مهمات يومية: ثلاث مهمات جديدة كل يوم بمكافآت','4 فصول قصة جديدة تنتهي بالزعيم الكبير','سجل أرقامك القياسية في شاشة البداية','اهتزاز الجوال عند الإصابة والتصادم','زر «تحقق من التحديث» في الإعدادات','شرح سريع للاعب الجديد'];
+const GVER=35,UPD='https://asem1primaryhomes-spec.github.io/hami-almadina/';
+const NEWS=['4 سيارات حصرية: باترول، جي كلاس، لامبورغيني، رولز رويس — افتحها من مكتب البيت','4 أزياء حصرية: البشت الذهبي، الثوب الأسود، زي المنتخب، البدلة البيضاء','بعد السقوط: كمّل من مكانك بدون خسارة','نفد البنزين؟ عبّئ الخزان فوراً','ضاعف مكافأة المهمة، وامسح نجوم الشرطة'];
 function getJ(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(_){return d}}
 function setJ(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
 function recJob(j,rw){const r=getJ('cityThiefRec',{});let nw='';if(j.k==='race'&&j.ts!=null){const t=Math.round((tt-j.ts)*10)/10;if(!r.race||t<r.race){r.race=t;nw='رقم قياسي جديد في السباق: '+t+' ث'}}
@@ -882,6 +899,25 @@ function firstRun(had){if(state!=='play')return;let sv=0;try{sv=+localStorage.ge
   if(!had&&!getJ('cityThiefTut',0)){tutI=0;tutShow();return}
   if(had&&sv<GVER){state='pause';joy.id=null;$('newsv').textContent='النسخة '+GVER+' وصلت تلقائياً 🎉';$('newsl').innerHTML=NEWS.map(x=>'<li>'+x+'</li>').join('');$('news').classList.remove('hidden')}}
 $('newsx').onclick=()=>{$('news').classList.add('hidden');state='play';last=performance.now()};
+const VIPC=[11,12,13,14],VIPO=[5,6,7,8],VIPN={5:'البشت الذهبي',6:'الثوب الأسود والشماغ الأحمر',7:'زي المنتخب الأخضر',8:'البدلة البيضاء الفاخرة'};
+function vipGet(){return getJ('cityThiefVIP',{a:{},o:[]})}
+function vipOwn(k){return vipGet().o.includes(k)}
+function vipNeed(k){return k[0]==='c'?3:2}
+let adCB=null,adT=0,adPrev='play',lastFine=0,adDbl=null,adStarCD=0,adFuelOn=false;
+function watchAd(lbl,cb){if(window.HamiAds&&HamiAds.show){adCB=cb;try{HamiAds.show(lbl)}catch(_){adCB=null}return}
+  adPrev=state;state='ad';adCB=cb;adT=5;joy.id=null;for(const k in btn)btn[k]=false;if(engG)engG.gain.value=0;$('adl').textContent=lbl;$('adc').textContent=adT;$('adv').classList.remove('hidden');
+  const iv=setInterval(()=>{adT--;$('adc').textContent=Math.max(0,adT);if(adT<=0){clearInterval(iv);adDone(true)}},1000)}
+function adDone(ok){$('adv').classList.add('hidden');if(state==='ad'){state=adPrev;last=performance.now();if(!ok&&adPrev==='over')$('over').classList.remove('hidden')}const f=adCB;adCB=null;if(ok&&f){f();blip(880,.1,'triangle',.07);setTimeout(()=>blip(1320,.16,'triangle',.07),120)}}
+window.hamiAdResult=ok=>adDone(!!ok);
+function vipAd(k){watchAd(k[0]==='c'?'فتح '+TYPES[+k.slice(1)].n:'فتح '+VIPN[+k.slice(1)],()=>{const v=vipGet();v.a[k]=(v.a[k]||0)+1;if(v.a[k]>=vipNeed(k)&&!v.o.includes(k)){v.o.push(k);toast('🎉 فتحت '+(k[0]==='c'?TYPES[+k.slice(1)].n:VIPN[+k.slice(1)])+'!',3)}else toast('تقدم الفتح '+v.a[k]+'/'+vipNeed(k),1.6);setJ('cityThiefVIP',v);drawShop()})}
+function vipCar(t){if(cars.some(c=>c.vipS&&c.ai==='parked'&&!c.dead&&c!==P.car)){const o=cars.find(c=>c.vipS&&c.ai==='parked'&&c!==P.car);o.x=HOME.door.x;o.y=24.5*TS;o.a=0;o.vx=o.vy=0;o.t=t;o.T=TYPES[t];o.col=TYPES[t].cols[0];o.hp=100;o.fuel=100}
+  else{const c=mkCar(t,HOME.door.x,24.5*TS,0,'parked');c.col=TYPES[t].cols[0];c.driver=false;c.fuel=100;c.vipS=1;cars.push(c)}toast('✨ '+TYPES[t].n+' تنتظرك في الشارع أمام البيت',2.6);closeShop()}
+function vipHTML(){const v=vipGet();let h='<h3 style="color:var(--y);margin:10px 0 6px">✨ السيارات والأزياء الحصرية</h3><p style="font:600 12px Cairo,sans-serif;opacity:.8;margin:0 0 6px">تُفتح بمشاهدة إعلانات قصيرة فقط — لا تُشترى بالمال</p><div class="shopg vipg">';
+  for(const t of VIPC){const k='c'+t,own=v.o.includes(k);h+='<button data-vip="'+k+'" data-t="'+t+'"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+TYPES[t].cols[0]+';margin-left:5px"></i>'+TYPES[t].n+'<small>'+(own?'مفتوحة — اضغط لإخراجها':'سرعة '+Math.round(TYPES[t].max/6.4)+' · 📺 '+(v.a[k]||0)+'/3')+'</small><b>'+(own?'أخرج':'📺 شاهد')+'</b></button>'}
+  for(const o of VIPO){const k='o'+o,own=v.o.includes(k);h+='<button data-vip="'+k+'" data-o="'+o+'">'+VIPN[o]+'<small>'+(own?(outfit===o?'تلبسه الآن':'مفتوح — اضغط لتلبسه'):'📺 '+(v.a[k]||0)+'/2')+'</small><b>'+(own?'البس':'📺 شاهد')+'</b></button>'}
+  return h+'</div>'}
+function adHud(){const c=P.car,pl=state==='play';adFuelOn=pl&&!!c&&!c.T.tank&&c.fuel!==undefined&&c.fuel<=0.5;$('adfuel').classList.toggle('hidden',!adFuelOn);
+  $('adstar').classList.toggle('hidden',!(pl&&P.stars>=3&&adStarCD<=0));const d=pl&&adDbl&&adDbl.t>0;$('addbl').classList.toggle('hidden',!d);if(d)$('addbl').textContent='📺 ضاعف المكافأة +$'+adDbl.r.toLocaleString('en')}
 function vib(ms){if(!vibOn)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(_){}}
 function checkAch(){for(const a of ACH)if(!ACHD.includes(a[0])&&a[2](ST)){ACHD.push(a[0]);P.money+=a[3];toast('🏆 إنجاز جديد: '+a[1]+' +$'+a[3].toLocaleString('en'),3);blip(880,.12,'square',.06);setTimeout(()=>blip(1320,.18,'square',.06),130);saveGame();break}}
 function saveGame(noPos){try{localStorage.setItem('cityThiefSave',String(P.money));const o={m:P.money,am:P.ammo.map(v=>v===Infinity?-1:v),w:P.w,hp:Math.round(P.hp),st:ST,ach:ACHD,mi:MI,gar:GAR,sty:STY,x:HOME.door.x,y:HOME.door.y+40};
@@ -894,7 +930,7 @@ const SHOP=[{n:'ذخيرة مسدس',d:'+36 طلقة',w:1,a:36,p:150},{n:'رشا
 function drawShop(){$('shopm').textContent='رصيدك $'+P.money.toLocaleString('en')+' · الإنجازات '+ACHD.length+' من '+ACH.length;const g=$('shopg');g.innerHTML='';
   SHOP.forEach(it=>{const b=document.createElement('button');b.innerHTML=it.n+'<small>'+it.d+(it.w?' · معك '+P.ammo[it.w]:'')+'</small><b>$'+it.p+'</b>';b.className=P.money<it.p?'no':'';b.onclick=()=>buy(it);g.appendChild(b)});
   {const gl=$('garl');gl.innerHTML='';if(!GAR.length)gl.innerHTML='<div style="opacity:.75;font:600 13px Cairo,sans-serif">الكراج فارغ — أوقف أي سيارة قرب مظلة البيت وانزل منها لتُحفظ هنا</div>';GAR.forEach((g,i)=>{const b=document.createElement('button');b.innerHTML='<i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+g.col+';margin-left:5px"></i>'+TYPES[g.t].n+'<small>'+(g.up?'محرك مطوّر '+g.up:'أصلية')+'</small><b>أخرج</b>';b.onclick=()=>takeCar(i);gl.appendChild(b)})}
-  $('achl').insertAdjacentHTML('beforebegin','');{const e=$('sdm');if(e)e.innerHTML=dmHTML()}
+  $('achl').insertAdjacentHTML('beforebegin','');{const e=$('sdm');if(e)e.innerHTML=dmHTML()}{const e=$('vipl');if(e)e.innerHTML=vipHTML()}
   $('achl').innerHTML=ACH.map(a=>'<div class="'+(ACHD.includes(a[0])?'ok':'')+'">'+(ACHD.includes(a[0])?'✔ ':'○ ')+a[1]+' <small>$'+a[3]+'</small></div>').join('')}
 function buy(it){if(P.money<it.p){toast('رصيدك لا يكفي',1.2);blip(160,.12,'square',.05);return}P.money-=it.p;if(it.w){P.ammo[it.w]+=it.a;P.w=it.w}else P.hp=100;blip(1046,.08,'square',.05);saveGame();drawShop()}
 function openShop(){if(state!=='play')return;state='shop';joy.id=null;for(const k in btn)btn[k]=false;drawShop();$('shop').classList.remove('hidden')}
@@ -908,6 +944,8 @@ function drawWs(){const c=P.car;if(!c)return;const pc=P.stars?300+P.stars*100:15
   add('تطوير المحرك','سرعة وتسارع أعلى'+(lv>=3?' (أقصى مستوى)':' → مستوى '+(lv+1)),lv>=3?0:800*(lv+1),()=>{c.up=lv+1;toast('تم تطوير المحرك إلى المستوى '+(lv+1),1.6)},lv>=3);
   add('إصلاح كامل','السلامة 100%',100,()=>{c.hp=100;c.fire=0;toast('تم إصلاح السيارة',1.4)},c.hp>=100);
   add('تعبئة البنزين','خزان كامل',60,()=>{c.fuel=100;toast('خزان البنزين ممتلئ',1.4)},(c.fuel||100)>=99)}
+$('vipl').addEventListener('click',e=>{const b=e.target.closest('button[data-vip]');if(!b)return;const k=b.dataset.vip;
+  if(!vipOwn(k)){vipAd(k);return}if(b.dataset.t)vipCar(+b.dataset.t);else{outfit=+b.dataset.o;dressPlayer();try{localStorage.setItem('cityThiefOutfit',outfit)}catch(_){}toast('✨ تلبس الآن '+VIPN[outfit],1.8);drawShop()}});
 $('ws').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=P.car;if(!c)return;const pc=P.stars?300+P.stars*100:150;if(P.money<pc){toast('رصيدك لا يكفي',1.2);return}
   P.money-=pc;c.col=b.dataset.c;c.hp=100;c.fire=0;const w=P.stars>0;P.stars=0;P.starT=0;toast(w?'لون جديد ولا أحد يبحث عنك (−$'+pc+')':'لون جديد وسيارة سليمة (−$'+pc+')',2);blip(523,.1,'triangle',.08);saveGame();drawWs()});
 $('wsx').onclick=()=>closeWs();
@@ -1075,7 +1113,7 @@ function startJob(g){const M=MAPS[MI];
     job={k:'food',g,st:0,src,t:hyp(src.x-P.x,src.y-P.y)/230+22,rw:0};toast('طلب توصيل جديد! استلمه من '+src.n,2.4)}
   else{addStar(3);job={k:'heat',g,t:120,rw:1800};toast('الشرطة تطاردك! اهرب حتى تختفي النجوم',2.4)}
   blip(523,.1,'triangle',.08);setTimeout(()=>blip(659,.1,'triangle',.08),100);setTimeout(()=>blip(784,.16,'triangle',.08),200)}
-function doneJob(bonus){ST.job++;ST['j_'+job.k]=(ST['j_'+job.k]||0)+1;recJob(job,(job.rw||0)+(bonus||0));const r=(job.rw||0)+(bonus||0);P.money+=r;job.g.cd=25;toast('نجحت المهمة يا '+pname+'! +$'+r.toLocaleString('en'),3);job=null;blip(784,.12,'square',.06);setTimeout(()=>blip(1046,.12,'square',.06),110);setTimeout(()=>blip(1568,.2,'square',.06),220)}
+function doneJob(bonus){adDbl={r:(job.rw||0)+(bonus||0),t:12};ST.job++;ST['j_'+job.k]=(ST['j_'+job.k]||0)+1;recJob(job,(job.rw||0)+(bonus||0));const r=(job.rw||0)+(bonus||0);P.money+=r;job.g.cd=25;toast('نجحت المهمة يا '+pname+'! +$'+r.toLocaleString('en'),3);job=null;blip(784,.12,'square',.06);setTimeout(()=>blip(1046,.12,'square',.06),110);setTimeout(()=>blip(1568,.2,'square',.06),220)}
 function failJob(msg,silent){if(!job)return;if(job.k==='taxi'&&job.p)job.p.fare=0;if(job.k==='gang')peds=peds.filter(p=>!p.gang);job.g.cd=15;job=null;if(!silent)toast(msg||'فشلت المهمة',2.4)}
 function updJob(dt){if(!job)return;const tg=P.car||P;
   if(job.k==='race'||job.k==='taxi'){job.t-=dt;if(job.t<=0){failJob('انتهى الوقت!');return}}
@@ -1142,7 +1180,7 @@ $('upchk').onclick=()=>{const e=$('upv');e.textContent='جارٍ التحقق…
   if(location.protocol==='file:')e.textContent='يوجد تحديث '+v+' — أغلق التطبيق وافتحه ليتم التحديث';else{e.textContent='يوجد تحديث '+v+' — جارٍ التحميل…';setTimeout(()=>location.reload(),900)}}).catch(()=>{e.textContent='تعذر الاتصال بالإنترنت'})};
 $('setok').onclick=()=>{const v=$('pname').value.trim().slice(0,14);pname=v||'أواب';
   const sel=id=>+[...$(id).children].find(b=>b.classList.contains('sel')).dataset.v;
-  hiQ=!!sel('sq');camMode=sel('sc');if(sel('so')!==outfit){outfit=sel('so');dressPlayer()}wxOn=sel('sw');vibOn=sel('sv');if(vibOn)vib(60);shakeLv=sel('sk');muted=!sel('ss');if(master)master.gain.value=muted?0:1;applyQ();setTag();
+  hiQ=!!sel('sq');camMode=sel('sc');if(sel('so')!==outfit){const no=sel('so');if(no>=5&&!vipOwn('o'+no))toast('🔒 هذا الزي حصري — افتحه من مكتب البيت بمشاهدة إعلانين',2.6);else{outfit=no;dressPlayer()}}wxOn=sel('sw');vibOn=sel('sv');if(vibOn)vib(60);shakeLv=sel('sk');muted=!sel('ss');if(master)master.gain.value=muted?0:1;applyQ();setTag();
   try{localStorage.setItem('cityThiefName',pname);localStorage.setItem('cityThiefCam',camMode);localStorage.setItem('cityThiefQ',hiQ?'1':'0');localStorage.setItem('cityThiefShake',shakeLv);localStorage.setItem('cityThiefOutfit',outfit);localStorage.setItem('cityThiefWx',wxOn);localStorage.setItem('cityThiefVib',vibOn)}catch(e){}
   $('settings').classList.add('hidden');document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
   if(setFrom==='play'){state='play';last=performance.now()}else if(setFrom==='title')$('start').classList.remove('hidden');else $('pause').classList.remove('hidden')};
@@ -1237,7 +1275,7 @@ function update(dt){
   if(state==='play'){updMissiles(dt);updShells(dt);if(P.car&&P.car.T.tank&&!P.car.dead)playerTank(P.car,dt);if(!P.car&&!P.heli)guardsTick(dt)}
   world(dt);
   if(state!=='play')return;
-  storyTick(dt);fuelTick(dt);
+  storyTick(dt);fuelTick(dt);if(adDbl){adDbl.t-=dt;if(adDbl.t<=0)adDbl=null}adStarCD-=dt;
   saveT-=dt;if(saveT<=0){saveT=8;saveGame()}achT-=dt;if(achT<=0){achT=1;checkAch();dmTick();recMoney()}
   if(P.hp<lastHp-.5)vib(P.hp<lastHp-15?120:40);lastHp=P.hp;if(P.car){if(P.car.hp<lastCHp-2)vib(P.car.hp<lastCHp-12?150:50);lastCHp=P.car.hp}else lastCHp=100;
   while(cash.length<14)spawnCash();
@@ -1276,13 +1314,19 @@ function lotEnter(k){const c=P.car;
     toast('لون جديد، سيارة سليمة، ولا أحد يبحث عنك (−$'+cost+')',2.6);blip(523,.1,'triangle',.08);setTimeout(()=>blip(784,.15,'triangle',.08),120)}
 }
 function gameOver(kind){if(state!=='play')return;if(job)failJob('',1);if(P.heli){P.heli=false;if(P.ship){P.ship=false;resetMyS()}else if(P.jet){P.jet=false;resetMyJ()}else resetMyH()}state='over';
-  const fine=Math.min(P.money,kind==='busted'?400+P.stars*150:300);P.money-=fine;saveGame(true);
+  const fine=Math.min(P.money,kind==='busted'?400+P.stars*150:300);P.money-=fine;lastFine=fine;saveGame(true);$('adrev').classList.remove('hidden');
   $('ot').textContent=kind==='busted'?'قُبض عليك!':'سقطت!';$('ot').style.color=kind==='busted'?'#5aa9ff':'#ff5a5a';
   $('om').textContent=(kind==='busted'?'دفعت كفالة ':'فاتورة المستشفى ')+'$'+fine.toLocaleString('en')+'. رصيدك الآن $'+P.money.toLocaleString('en')+'.';
   $('over').classList.remove('hidden');$('hudwrap').classList.add('hidden');if(engG)engG.gain.value=0;if(sirG)sirG.gain.value=0;joy.id=null;
   if(P.car){P.car.ai='parked';P.car=null}}
 function respawn(kind){heli=null;heliCD=10;cars=cars.filter(c=>c.ai!=='police'&&!c.T.pol);peds=peds.filter(p=>!p.cop);P.stars=0;P.bust=0;P.hp=100;P.kx=P.ky=0;
   if(kind==='wasted'){P.x=HOME.door.x;P.y=HOME.door.y+30}else{P.x=26.5*TS;P.y=26.5*TS}F.x=P.x;F.y=P.y;snapCam=true}
+$('adrev').onclick=()=>{$('over').classList.add('hidden');watchAd('الإكمال من مكانك',()=>{P.money+=lastFine;lastFine=0;P.hp=100;P.stars=0;P.bust=0;P.starT=0;P.kx=P.ky=0;cars=cars.filter(c=>c.ai!=='police'&&!c.T.pol);peds=peds.filter(p=>!p.cop);heli=null;heliCD=20;saveGame();
+  $('hudwrap').classList.remove('hidden');state='play';last=performance.now();toast('عدت للعب من مكانك واسترجعت فلوسك 💪',2.2)});setTimeout(()=>{if(state==='over')$('over').classList.remove('hidden')},50)};
+$('adfuel').onclick=()=>watchAd('تعبئة البنزين',()=>{if(P.car){P.car.fuel=100;P.car.lowF=0;toast('⛽ الخزان ممتلئ!',1.6)}});
+$('adstar').onclick=()=>watchAd('مسح النجوم',()=>{P.stars=0;P.starT=0;P.bust=0;adStarCD=90;toast('اختفيت عن أنظار الشرطة 🕶️',1.8)});
+$('addbl').onclick=()=>{const r=adDbl&&adDbl.r;adDbl=null;if(r)watchAd('مضاعفة المكافأة',()=>{P.money+=r;toast('💰 تضاعفت مكافأتك! +$'+r.toLocaleString('en'),2.2);saveGame()})};
+$('adx').onclick=()=>adDone(false);
 $('cont').onclick=()=>{respawn($('ot').textContent==='سقطت!'?'wasted':'busted');$('over').classList.add('hidden');$('hudwrap').classList.remove('hidden');state='play';last=performance.now()};
 function togglePause(){if(state==='play'){state='pause';$('pdm').innerHTML=dmHTML();$('pm').textContent='رصيدك $'+P.money.toLocaleString('en')+' · أعلى رصيد $'+best.toLocaleString('en');$('pause').classList.remove('hidden');if(engG)engG.gain.value=0;if(sirG)sirG.gain.value=0;joy.id=null}else if(state==='pause'){state='play';$('pause').classList.add('hidden');last=performance.now()}}
 function setFold(f){$('tlb').classList.toggle('fold',f);$('tgl').setAttribute('aria-expanded',String(!f));$('tgli').innerHTML=f?'<path d="M3 6h18v2.4H3zm0 4.8h18v2.4H3zm0 4.8h18V18H3z"/>':'<path d="M15.4 5.4 9 12l6.4 6.6-1.8 1.8L5.4 12l8.2-8.4z"/>';try{localStorage.setItem('cityThiefFold',f?'1':'0')}catch(e){}}
@@ -1747,9 +1791,10 @@ const faceMs=[0,1].map(f=>new THREE.MeshStandardMaterial({map:faceTex(f),transpa
 const faceG=new THREE.SphereGeometry(1,16,12,PI-.95,1.9,PI*.3,PI*.5).applyMatrix4(T4(.006,1.64,0,.101*1.02,.118*1.02,.092*1.02));
 function pedMesh(p){
   const gp=new THREE.Group();gp.rotation.order='YXZ';const v=p.v,robe=v==='thobe'||v==='abaya',sk=LC(p.sk),sh=LC(p.sh),pa=LC(p.pa),shoe=LC(robe?'#4a3626':v==='player'?'#f2f2f2':'#1d1d1f');
-  const body=new THREE.Mesh(pgeo('b'+v+p.sh+p.pa+p.sk+(p.gh||'')+(p.hc||'')+(p.bd?1:0),A=>{
+  const body=new THREE.Mesh(pgeo('b'+v+p.sh+p.pa+p.sk+(p.gh||'')+(p.hc||'')+(p.bd?1:0)+(p.bs||''),A=>{
     if(v==='woman'){A.geo(cy(.17,.25,.86,14),pa,T4(0,.5,0,.72,1,1));A.geo(cy(.17,.14,.48,12),sh,T4(0,1.2,0,.6,1,1));for(const z of[-1,1])A.geo(SPH,sh,T4(0,1.4,z*.15,.07,.07,.07))}
-    else if(robe){A.geo(cy(.16,.25,1.36,14),sh,T4(0,.76,0,.72,1,1));for(const z of[-1,1])A.geo(SPH,sh,T4(0,1.4,z*.15,.075,.075,.08))}
+    else if(robe){A.geo(cy(.16,.25,1.36,14),sh,T4(0,.76,0,.72,1,1));for(const z of[-1,1])A.geo(SPH,sh,T4(0,1.4,z*.15,.075,.075,.08));
+      if(p.bs){const B=LC(p.bs),G=LC('#d4af37');A.geo(cy(.2,.29,1.24,16),B,T4(-.015,.8,0,.8,1,1.04));for(const z of[-1,1]){A.geo(SPH,B,T4(-.01,1.4,z*.17,.09,.08,.095));A.box(.115,.2,z*.035-.012,.165,1.42,z*.035+.012,G);A.box(.05,1.4,z*.12-.012,.15,1.43,z*.12+.012,G)}A.box(.16,.2,-.03,.17,1.4,.03,sh)}}
     else{A.geo(cy(.155,.145,.2,12),pa,T4(0,.9,0,.66,1,1));A.geo(cy(.19,.15,.5,12),sh,T4(0,1.2,0,.6,1,1));A.geo(SPH,sh,T4(.035,1.3,0,.085,.1,.14));for(const z of[-1,1])A.geo(SPH,sh,T4(0,1.4,z*.165,.075,.075,.075));A.geo(SPH,sh,T4(0,1.43,0,.09,.05,.16));A.box(-.1,.97,-.15,.1,1.0,.15,LC('#2a2422'));A.box(.096,.965,-.025,.104,1.005,.025,LC('#b9b2a2'));
       if(v==='casual'||v==='gang'){const cl=sh.clone().multiplyScalar(.75);A.geo(new THREE.TorusGeometry(.055,.012,5,14),cl,new THREE.Matrix4().makeTranslation(0,1.455,0).multiply(new THREE.Matrix4().makeRotationX(PI/2)).multiply(new THREE.Matrix4().makeScale(1,1.2,1)));for(let y=1.2;y<1.42;y+=.07)A.geo(SPH,cl,T4(.112-(1.42-y)*.03,y,0,.006,.006,.006))}}
     A.geo(cy(.048,.055,.12,8),sk,T4(0,1.5,0));
@@ -1798,7 +1843,8 @@ function escH(t){return String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'
 function hudName(){const u=ldrImg&&ldrImg.src;$('pn').innerHTML=(u?'<img src="'+u+'" alt="">':'')+escH(pname);profUpd()}
 function profUpd(){const e=$('prof');if(!e)return;let m=null,sc=STY.c;try{const o=JSON.parse(localStorage.getItem('cityThiefSave2')||'null');if(o&&typeof o.m==='number')m=o.m;if(o&&o.sty&&typeof o.sty.c==='number')sc=o.sty.c}catch(_){}
   const u=ldrImg&&ldrImg.src;e.innerHTML=(u?'<img src="'+u+'" alt="">':'<i>'+escH(pname.slice(0,1))+'</i>')+'<div><b>القائد '+escH(pname)+'</b><span>'+(m!==null?'رصيدك المحفوظ $'+m.toLocaleString('en')+(sc<CH.length?' · '+CH[sc].t.split(':')[0]:' · القصة مكتملة'):'قصة جديدة تبدأ الآن')+'</span></div>';$('go').textContent=m!==null?'تابع اللعب':'ابدأ اللعب'}
-const OUTF=[{v:'player',sh:'#f4f4f4',pa:'#2b3a55'},{v:'thobe',sh:'#f7f7f3',pa:'#f7f7f3',gh:'#c8101e'},{v:'casual',sh:'#5b6b3a',pa:'#4a5530'},{v:'player',sh:'#1f6fe0',pa:'#15161a'},{v:'guard',sh:'#1b1d24',pa:'#1b1d24'}];
+const OUTF=[{v:'player',sh:'#f4f4f4',pa:'#2b3a55'},{v:'thobe',sh:'#f7f7f3',pa:'#f7f7f3',gh:'#c8101e'},{v:'casual',sh:'#5b6b3a',pa:'#4a5530'},{v:'player',sh:'#1f6fe0',pa:'#15161a'},{v:'guard',sh:'#1b1d24',pa:'#1b1d24'},
+ {v:'thobe',sh:'#f7f7f3',pa:'#f7f7f3',gh:'#f4f4f4',bs:'#141416'},{v:'thobe',sh:'#1a1a1c',pa:'#1a1a1c',gh:'#c8101e'},{v:'casual',sh:'#0b7a3b',pa:'#f2f2f2'},{v:'guard',sh:'#f4f4f2',pa:'#f4f4f2'}];
 function dressPlayer(){const o=OUTF[outfit]||OUTF[0],nm=pedMesh(Object.assign({sk:'#c4916b'},o)),gn=pm.userData.gun;
   for(const ch of[...pm.children])if(ch!==tagS)pm.remove(ch);for(const ch of[...nm.children])pm.add(ch);pm.userData=nm.userData;
   const k=pm.userData.a&&pm.userData.a[1]&&pm.userData.a[1].userData.k;if(k&&gn){k.add(gn);pm.userData.gun=gn}else pm.userData.gun=gn}
@@ -2007,7 +2053,7 @@ const STAR='<svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12
 function hud(near){setT('money','$'+P.money.toLocaleString('en'));
   let s='';for(let i=0;i<5;i++)s+=STAR.replace('<svg',i<P.stars?'<svg class="on"':'<svg');setT('stars',s,1);
   $('hpb').style.width=Math.max(0,P.hp)+'%';
-  const c=P.car;$('carrow').classList.toggle('hidden',!c);$('spd').classList.toggle('hidden',!c&&!P.heli);if(P.heli)setT('kmh',String(Math.round(hyp(AIR().vx,AIR().vy)*S*1.55*3.6)));$('fuelrow').classList.toggle('hidden',!c||!!c.T.tank);if(c&&c.fuel!==undefined)$('fub').style.width=Math.max(0,c.fuel)+'%';
+  const c=P.car;$('carrow').classList.toggle('hidden',!c);$('spd').classList.toggle('hidden',!c&&!P.heli);if(P.heli)setT('kmh',String(Math.round(hyp(AIR().vx,AIR().vy)*S*1.55*3.6)));adHud();$('fuelrow').classList.toggle('hidden',!c||!!c.T.tank);if(c&&c.fuel!==undefined)$('fub').style.width=Math.max(0,c.fuel)+'%';
   {const ch=CH[STY.c],el=$('story');const sh=!!ch&&STY.b!=null&&styWait<=0;el.classList.toggle('hidden',!sh);if(sh){const pr=chProg();setT('story','📖 '+ch.t.split(':')[1]+' — '+ch.d+' <b>'+(ch.k==='money'?'$'+Math.min(pr,ch.n).toLocaleString('en')+'/$'+ch.n.toLocaleString('en'):Math.min(pr,ch.n)+'/'+ch.n)+'</b>',1)}}
   if(c){setT('cname',c.T.n);$('chb').style.width=c.hp+'%';setT('kmh',String(Math.round(hyp(c.vx,c.vy)*S*1.55*3.6)))}
   const has=!!(c&&mission&&c.t===mission.t);
